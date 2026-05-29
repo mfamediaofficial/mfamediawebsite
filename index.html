@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MFAMEDIA | Creative Digital Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <style>
+        /* --- ROOT VARIABLES & RESET --- */
+        :root {
+            --bg-dark: #0a0f1d;
+            --electric-blue: #0052ff;
+            --electric-blue-glow: rgba(0, 82, 255, 0.4);
+            --lime-neon: #39ff14;
+            --lime-glow: rgba(57, 255, 20, 0.5);
+            --white-clean: #ffffff;
+            --gray-light: #f4f6fa;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--gray-light);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        body {
+            min-height: 100vh;
+        }
+
+        /* --- CUSTOM CURSOR --- */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--electric-blue);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+            display: none;
+        }
+
+        @media (min-width: 1024px) {
+            .custom-cursor { display: block; }
+        }
+
+        /* --- BACKGROUND ABSTRACT SHAPES --- */
+        .bg-shapes {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.4;
+            animation: floatShape 20s infinite alternate ease-in-out;
+        }
+
+        .shape-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--electric-blue);
+            top: -10%;
+            right: -10%;
+        }
+
+        .shape-2 {
+            width: 400px;
+            height: 400px;
+            background: #00f2fe;
+            bottom: -5%;
+            left: -5%;
+            animation-delay: -5s;
+        }
+
+        @keyframes floatShape {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 80px) scale(1.1); }
+        }
+
+        /* --- FLOATING SOCIAL SIDEBAR --- */
+        .social-sidebar {
+            position: fixed;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .social-sidebar a {
+            width: 45px;
+            height: 45px;
+            background: var(--white-clean);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .social-sidebar a:hover {
+            transform: translateX(5px) scale(1.1);
+            background: var(--electric-blue);
+            color: var(--white-clean);
+            box-shadow: 0 8px 25px var(--electric-blue-glow);
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 15px 40px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 24px;
+            letter-spacing: -1px;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--electric-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-item a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-item a:hover {
+            color: var(--electric-blue);
+        }
+
+        .nav-item a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--electric-blue);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-item a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 60px 20px;
+            position: relative;
+        }
+
+        .badge-experience {
+            background: rgba(0, 82, 255, 0.08);
+            border: 1px solid rgba(0, 82, 255, 0.2);
+            color: var(--electric-blue);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 .brand-name {
+            background: linear-gradient(135deg, var(--text-main) 30%, var(--electric-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 16px 36px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-accent {
+            background: var(--lime-neon);
+            color: #050b14;
+            box-shadow: 0 10px 25px var(--lime-glow);
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px var(--lime-glow);
+        }
+
+        .btn-outline {
+            background: var(--white-clean);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .btn-outline:hover {
+            background: var(--electric-blue);
+            color: var(--white-clean);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px var(--electric-blue-glow);
+        }
+
+        /* --- SECTION BASE --- */
+        section {
+            padding: 120px 10%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title span {
+            color: var(--electric-blue);
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white-clean);
+            border: 1px solid rgba(255,255,255,0.8);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(130deg, transparent, rgba(0, 82, 255, 0.03));
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 82, 255, 0.08);
+            border-color: rgba(0, 82, 255, 0.15);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 82, 255, 0.06);
+            color: var(--electric-blue);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 25px;
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--electric-blue);
+            color: var(--white-clean);
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* --- PORTFOLIO SECTION --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .portfolio-item {
+            background: var(--white-clean);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(255,255,255,0.7);
+            transition: var(--transition-smooth);
+            position: relative;
+            group: hover;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 260px;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        /* Dummy placeholders styling to mimic high-end premium aesthetic */
+        .p-1 { background-image: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
+        .p-2 { background-image: linear-gradient(135deg, #7f00ff 0%, #e100ff 100%); }
+        .p-3 { background-image: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%); }
+        .p-4 { background-image: linear-gradient(135deg, #111 0%, #444 100%); }
+        .p-5 { background-image: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%); }
+
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-info {
+            padding: 30px;
+            background: var(--white-clean);
+            position: relative;
+            z-index: 2;
+        }
+
+        .portfolio-info span {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--electric-blue);
+            font-weight: 700;
+        }
+
+        .portfolio-info h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 22px;
+            line-height: 1.6;
+            color: var(--text-main);
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--white-clean);
+            padding: 30px 20px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.01);
+            border: 1px solid rgba(255,255,255,0.8);
+            transition: var(--transition-smooth);
+        }
+
+        .stat-card:hover {
+            border-color: rgba(0, 82, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .stat-card h4 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--electric-blue);
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .about-visual {
+            background: linear-gradient(135deg, var(--electric-blue), #00d2ff);
+            height: 350px;
+            border-radius: var(--radius-lg);
+            position: relative;
+            box-shadow: 0 20px 45px var(--electric-blue-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-visual-internal {
+            width: 85%;
+            height: 85%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white-clean);
+            font-size: 64px;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact {
+            text-align: center;
+            padding-bottom: 160px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 40px auto 0 auto;
+        }
+
+        .contact-card {
+            background: var(--white-clean);
+            padding: 35px;
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            color: var(--text-main);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+            border: 1px solid rgba(255,255,255,0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            transition: var(--transition-smooth);
+        }
+
+        .contact-card i {
+            font-size: 32px;
+            transition: var(--transition-smooth);
+        }
+
+        .contact-card span {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        /* Contact specific colors on hover */
+        .contact-card.wa:hover { border-color: #25D366; color: #25D366; }
+        .contact-card.ig:hover { border-color: #E1306C; color: #E1306C; }
+        .contact-card.tt:hover { border-color: #000000; color: #000000; }
+        .contact-card.mail:hover { border-color: var(--electric-blue); color: var(--electric-blue); }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #050b14;
+            color: rgba(255,255,255,0.6);
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* --- RESPONSIVE STYLES --- */
+        @media (max-width: 1023px) {
+            .social-sidebar { display: none; }
+            .hero h1 { font-size: 3.2rem; }
+            .hero h2 { font-size: 1.8rem; }
+            section { padding: 80px 5%; }
+            .about-container { grid-template-columns: 1fr; gap: 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 25px; }
+            .nav-menu {
+                position: fixed;
+                top: 90px;
+                left: 50%;
+                transform: translateX(-50%) scale(0.95);
+                width: 90%;
+                background: var(--glass-bg);
+                backdrop-filter: blur(20px);
+                border: 1px solid var(--glass-border);
+                border-radius: var(--radius-md);
+                padding: 30px;
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition-smooth);
+                box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            }
+            .nav-menu.active {
+                opacity: 1;
+                visibility: visible;
+                transform: translateX(-50%) scale(1);
+            }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero h2 { font-size: 1.4rem; }
+            .hero p { font-size: 15px; }
+            .hero-ctas { flex-direction: column; width: 100%; max-width: 300px; }
+            .btn { width: 100%; justify-content: center; }
+            .about-stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="custom-cursor" id="cursor"></div>
+
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+
+    <div class="social-sidebar">
+        <a href="#" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="#" target="_blank" title="Email"><i class="far fa-envelope"></i></a>
+    </div>
+
+    <nav class="navbar">
+        <a href="#" class="logo">MFAMEDIA<span>.</span></a>
+        <ul class="nav-menu" id="navMenu">
+            <li class="nav-item"><a href="#">Home</a></li>
+            <li class="nav-item"><a href="#services">Services</a></li>
+            <li class="nav-item"><a href="#portfolio">Portfolio</a></li>
+            <li class="nav-item"><a href="#about">About</a></li>
+            <li class="nav-item"><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="badge-experience">
+            <i class="fas fa-bolt"></i> 1 Tahun Experience
+        </div>
+        <h1><span class="brand-name">MFAMEDIA</span></h1>
+        <h2>Creative Digital Studio</h2>
+        <p>Jasa desain grafis, fotografer, overlay live, background live streaming, dan setup streamer profesional.</p>
+        <div class="hero-ctas">
+            <a href="#portfolio" class="btn btn-accent">Lihat Portfolio <i class="fas fa-arrow-right"></i></a>
+            <a href="#contact" class="btn btn-outline">Hubungi Kami</a>
+        </div>
+    </header>
+
+    <section id="services">
+        <h2 class="section-title">Layanan <span>Kami</span>.</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-palette"></i></div>
+                <h3>Desain Grafis</h3>
+                <p>Visual branding premium, aset digital modern, dan identitas kreatif yang memperkuat posisi pasar brand Anda.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-camera"></i></div>
+                <h3>Fotografi</h3>
+                <p>Tangkapan gambar produk, komersial, dan personal berkualitas tinggi dengan arahan visual sinematik profesional.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-layer-group"></i></div>
+                <h3>Overlay Live</h3>
+                <p>Desain grafis interaktif khusus layar live streaming untuk menaikkan engagement dan estetika visual siaran Anda.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-desktop"></i></div>
+                <h3>Background Live</h3>
+                <p>Pembuatan latar belakang studio virtual (static/animated) yang memukau dan imersif untuk berbagai niche platform streaming.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-sliders-h"></i></div>
+                <h3>Setup Streaming</h3>
+                <p>Konfigurasi hardware, optimalisasi software (OBS, vMix, dll.), rute audio-video agar kualitas broadcast lancar dan profesional.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2 class="section-title">Project <span>Pilihan</span>.</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <div class="portfolio-img p-1"></div>
+                <div class="portfolio-info">
+                    <span>Overlay Gaming</span>
+                    <h3>Futuristic Neon Stream Overlay</h3>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-img p-2"></div>
+                <div class="portfolio-info">
+                    <span>Background Live Toko</span>
+                    <h3>E-Commerce Clean Virtual Studio</h3>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-img p-3"></div>
+                <div class="portfolio-info">
+                    <span>Desain Promo</span>
+                    <h3>Campaign Branding Premium Asset</h3>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-img p-4"></div>
+                <div class="portfolio-info">
+                    <span>Setup Live Streamer</span>
+                    <h3>Professional Esports Stream Setup</h3>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-img p-5"></div>
+                <div class="portfolio-info">
+                    <span>Fotografi Produk</span>
+                    <h3>Cinematic Commercial Showcase</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Tentang <span>Kami</span>.</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p>MFAMEDIA adalah studio kreatif digital yang fokus pada visual modern untuk kebutuhan branding, live streaming, dan konten digital.</p>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <h4>1</h4>
+                        <p>Tahun Experience</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>100+</h4>
+                        <p>Project Selesai</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>50+</h4>
+                        <p>Client Puas</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual">
+                <div class="about-visual-internal">
+                    <i class="fas fa-cubes"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="section-title">Mari Mulai <span>Kolaborasi</span>.</h2>
+        <div class="contact-grid">
+            <a href=https://wa.me/085172363508 class="contact-card wa" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <a href="#" class="contact-card ig" target="_blank">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+            </a>
+            <a href="#" class="contact-card tt" target="_blank">
+                <i class="fab fa-tiktok"></i>
+                <span>TikTok</span>
+            </a>
+            <a href="#" class="contact-card mail" target="_blank">
+                <i class="far fa-envelope"></i>
+                <span>Email</span>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 MFAMEDIA. All rights reserved. Crafted for Premium Digital Experiences.</p>
+    </footer>
+
+    <script>
+        // --- Custom Cursor Interaction ---
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Expand cursor on links hover
+        const interactiveElements = document.querySelectorAll('a, button, .service-card, .portfolio-item');
+        interactiveElements.forEach(elem => {
+            elem.addEventListener('mouseenter', () => {
+                cursor.style.width = '40px';
+                cursor.style.height = '40px';
+                cursor.style.backgroundColor = 'rgba(0, 82, 255, 0.1)';
+            });
+            elem.addEventListener('mouseleave', () => {
+                cursor.style.width = '20px';
+                cursor.style.height = '20px';
+                cursor.style.backgroundColor = 'transparent';
+            });
+        });
+
+        // --- Mobile Menu Toggle ---
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close menu when link is clicked
+        document.querySelectorAll('.nav-item a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+
+        // --- Scroll Reveal Animations ---
+        ScrollReveal({
+            distance: '60px',
+            duration: 1200,
+            delay: 200,
+            reset: false
+        });
+
+        ScrollReveal().reveal('.hero h1, .badge-experience, .hero-ctas', { delay: 100, origin: 'bottom' });
+        ScrollReveal().reveal('.hero h2', { delay: 300, origin: 'bottom' });
+        ScrollReveal().reveal('.hero p', { delay: 400, origin: 'bottom' });
+        
+        ScrollReveal().reveal('.section-title', { origin: 'left' });
+        ScrollReveal().reveal('.service-card', { origin: 'bottom', interval: 100 });
+        ScrollReveal().reveal('.portfolio-item', { origin: 'bottom', interval: 150 });
+        
+        ScrollReveal().reveal('.about-text', { origin: 'left' });
+        ScrollReveal().reveal('.about-visual', { origin: 'right' });
+        ScrollReveal().reveal('.contact-card', { origin: 'bottom', interval: 100 });
+    </script>
+</body>
+</html>
